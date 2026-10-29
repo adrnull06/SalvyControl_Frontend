@@ -1,0 +1,749 @@
+
+
+:root {
+  --sb-blue: #003bef;
+  --sb-blue-hover: #0243c5;
+  --sb-navy: #0f172a;
+  --sb-dark: #1e2022;
+  --sb-text: #111827;
+  --sb-subtext: #334155;
+  --sb-muted: #94a3b8;
+  --sb-soft: #f8fafc;
+  --sb-field: #f2f4f8;
+  --sb-line: #e2e8f0;
+  --sb-red: #e53935;
+  --sb-green: #10b981;
+}
+
+body {
+  background: #ffffff;
+  color: var(--sb-text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* ======================================================
+   1. LAYOUT GENERAL
+   ====================================================== */
+
+.app.sb-app {
+  display: flex;
+  min-height: 100dvh;
+  background: white;
+}
+
+.sb-app .sidebar {
+  background: var(--sb-navy);
+  color: white;
+  flex-shrink: 0;
+}
+
+.sb-app .main.sb-main {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 26px 44px;
+  background: #ffffff;
+}
+
+.sb-app .layout-content.sb-content {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* ======================================================
+   2. SIDEBAR
+   No cambiar apertura/cierre responsive
+   ====================================================== */
+
+.sb-app .sb-sidebar-brand {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px 20px;
+  position: relative;
+}
+
+.sb-app .sb-sidebar-brand a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.sb-app .sb-logo {
+  display: block;
+  max-width: 145px;
+  max-height: 112px;
+  object-fit: contain;
+}
+
+.sb-app .sb-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sb-app .sb-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 12px;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+}
+
+.sb-app .sb-navigation a:hover {
+  background: #243653;
+}
+
+.sb-app .sb-navigation a.salvy-nav-active {
+  background: #0243c5;
+  color: #ffffff;
+}
+
+.sb-app .sb-navigation svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.sb-app .sb-sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 16px;
+}
+
+/* ======================================================
+   3. BÚSQUEDA GENERAL
+   ====================================================== */
+
+.sb-app .sb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0 0 22px;
+  min-height: 54px;
+}
+
+.sb-app .salvy-global-search {
+  flex: 1;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.sb-app .salvy-global-search-form {
+  display: flex;
+  width: 100%;
+  background: var(--sb-field);
+  border-bottom: 1px solid #cbd5e1;
+  border-radius: 4px 4px 0 0;
+  gap: 0;
+}
+
+.sb-app .salvy-global-search-form input {
+  min-height: 52px;
+  border: none;
+  outline: none;
+  padding: 0 18px;
+  color: var(--sb-text);
+  background: transparent;
+  font-size: 16px;
+}
+
+.sb-app .salvy-global-search-form input::placeholder {
+  color: #64748b;
+}
+
+.sb-app .salvy-global-search-results {
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 12px 26px rgba(15,23,42,.15);
+}
+
+/* ======================================================
+   4. ENCABEZADOS
+   ====================================================== */
+
+.sb-content .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.sb-content .page-title {
+  margin: 0;
+  color: var(--sb-blue);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+  line-height: 1.15;
+}
+
+.sb-content .page-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+/* ======================================================
+   5. CONTENEDORES Y TARJETAS
+   ====================================================== */
+
+.sb-content .panel {
+  background: #f8fafc;
+  border-radius: 22px;
+  padding: 18px 16px 22px;
+  min-width: 0;
+}
+
+.sb-content .simple-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+/* ======================================================
+   6. BOTONES
+   ====================================================== */
+
+.sb-content .btn-add,
+.sb-content .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 24px;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(37,99,235,.25);
+  cursor: pointer;
+}
+
+.sb-content .btn-sm.outline {
+  color: var(--sb-blue);
+  background: #ffffff;
+  border: 1px solid var(--sb-blue);
+  border-radius: 6px;
+  padding: 8px 13px;
+  font-weight: 500;
+}
+
+.sb-content .btn-sm.danger {
+  color: #ffffff;
+  background: var(--sb-red);
+  border: 1px solid var(--sb-red);
+  border-radius: 6px;
+  padding: 8px 13px;
+}
+
+.sb-content button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ======================================================
+   7. FILTROS
+   ====================================================== */
+
+.sb-content .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.sb-content .quick-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sb-content .quick-filters .btn-sm {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.sb-content .quick-filters .btn-sm.active {
+  color: white;
+  border-color: #1e2022;
+  background: #1e2022;
+}
+
+.sb-content .search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-content .search-field input {
+  min-height: 38px;
+  width: min(250px, 100%);
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+}
+
+/* ======================================================
+   8. TABLAS DE CLIENTES, USUARIOS, PAQUETES,
+      PAGOS Y ENTREGAS
+   ====================================================== */
+
+.sb-content .data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  font-size: 13.5px;
+}
+
+.sb-content .data-table thead th {
+  padding: 17px 14px;
+  color: #ffffff;
+  background: #1e2022;
+  border: none;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sb-content .data-table thead th:first-child {
+  border-top-left-radius: 16px;
+}
+
+.sb-content .data-table thead th:last-child {
+  border-top-right-radius: 16px;
+}
+
+.sb-content .data-table tbody td {
+  padding: 18px 14px;
+  border-bottom: 1px solid #eef0f4;
+  background: #ffffff;
+  color: #334155;
+  vertical-align: middle;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.sb-content .data-table tbody tr:hover td {
+  background: #fbfcfe;
+}
+
+.sb-content .data-table tbody td strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.sb-content .data-table tbody td p {
+  margin: 3px 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.sb-content .data-table tbody td a,
+.sb-content .cell-code,
+.sb-content .salvy-link-button {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sb-content .data-table input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--sb-blue);
+}
+
+.sb-content .data-table .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Selección y acciones múltiples */
+
+.sb-content .salvy-bulk-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 0 16px;
+}
+
+.sb-content .salvy-bulk-actions select {
+  min-height: 36px;
+  padding: 7px 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.sb-content .list-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 6px 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* ======================================================
+   9. ESTADOS
+   ====================================================== */
+
+.sb-content .salvy-status {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sb-content .salvy-status[data-status="Recibido"],
+.sb-content .salvy-status[data-status="Entregado"],
+.sb-content .salvy-status[data-status="Pagado"],
+.sb-content .salvy-status[data-status="activo"] {
+  color: #15803d;
+}
+
+.sb-content .salvy-status[data-status="En tránsito"],
+.sb-content .salvy-status[data-status="Parcial"],
+.sb-content .salvy-status[data-status="Planificado"] {
+  color: #1d4ed8;
+}
+
+.sb-content .salvy-status[data-status="En aduana"],
+.sb-content .salvy-status[data-status="Pendiente"],
+.sb-content .salvy-status[data-status="En proceso"] {
+  color: #92400e;
+}
+
+.sb-content .salvy-status[data-status="Listo para entregar"] {
+  color: #7c3aed;
+}
+
+.sb-content .salvy-status[data-status="Finalizado"] {
+  color: #15803d;
+}
+
+.sb-content .salvy-status[data-status="inactivo"] {
+  color: #dc2626;
+}
+
+/* ======================================================
+   10. VIAJES
+   ====================================================== */
+
+.sb-content .salvy-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sb-content .salvy-summary > .simple-card {
+  min-height: 100px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.sb-content .salvy-summary h3 {
+  margin: 0 0 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 500;
+}
+
+.sb-content .salvy-summary strong {
+  color: #2563eb;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.sb-content .salvy-trips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: start;
+  gap: 16px;
+  padding: 0;
+}
+
+.sb-content .salvy-trips > .simple-card {
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: none;
+}
+
+.sb-content .salvy-trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-content .salvy-trip-head a {
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #eaf1ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ======================================================
+   11. REPORTES
+   ====================================================== */
+
+.sb-content:has(.salvy-summary) .salvy-summary {
+  align-items: stretch;
+}
+
+.sb-content .salvy-form {
+  display: grid;
+  gap: 14px;
+}
+
+.sb-content .salvy-form label {
+  display: grid;
+  gap: 7px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sb-content .salvy-form input,
+.sb-content .salvy-form select,
+.sb-content .salvy-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #f2f4f8;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  color: #111827;
+}
+
+/* ======================================================
+   12. DASHBOARD
+   ====================================================== */
+
+.sb-content .salvy-dashboard {
+  display: grid;
+  gap: 22px;
+}
+
+.sb-content .salvy-dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+}
+
+.sb-content .salvy-dash-metrics .simple-card {
+  min-height: 160px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 25px 22px;
+  box-shadow: none;
+}
+
+.sb-content .salvy-dash-metrics article > strong {
+  display: block;
+  color: #003bef;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.sb-content .salvy-dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 330px;
+  gap: 24px;
+}
+
+.sb-content .salvy-dash-grid .simple-card,
+.sb-content .salvy-dash-section {
+  background: #ffffff;
+  border: 0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(15,23,42,.07);
+}
+
+.sb-content .salvy-section-heading h2 {
+  color: #111827;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sb-content .salvy-dash-table-wrap {
+  overflow-x: auto;
+}
+
+.sb-content .salvy-dash-table-wrap .data-table thead th {
+  background: #f6f8fb;
+  color: #334155;
+  border-radius: 0;
+  font-weight: 500;
+}
+
+.sb-content .salvy-dash-table-wrap .data-table tbody td {
+  padding: 14px 12px;
+  border: none;
+}
+
+/* ======================================================
+   13. MODALES DE FORMULARIOS
+   ====================================================== */
+
+.sb-app .salvy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(15,23,42,.58);
+}
+
+.sb-app .salvy-overlay .salvy-dialog {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  background: linear-gradient(110deg,#202226,#0a0b0d);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+}
+
+.sb-app .salvy-dialog h2,
+.sb-app .salvy-dialog h3 {
+  color: #ffffff;
+  text-align: center;
+}
+
+.sb-app .salvy-dialog .salvy-form label {
+  color: #ffffff;
+}
+
+.sb-app .salvy-dialog .salvy-form input,
+.sb-app .salvy-dialog .salvy-form select,
+.sb-app .salvy-dialog .salvy-form textarea {
+  background: #f2f4f8;
+  color: #111827;
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+}
+
+/* ======================================================
+   14. RESPONSIVE
+   No sustituye las reglas del menú toggle
+   ====================================================== */
+
+@media (max-width: 1180px) {
+  .sb-content .salvy-dash-metrics {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .sb-content .salvy-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sb-app .main.sb-main {
+    padding: 18px 18px 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  .sb-content .salvy-trips,
+  .sb-content .salvy-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-content .toolbar {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .sb-app .main.sb-main {
+    padding: 14px 12px 36px;
+  }
+
+  .sb-content .page-title {
+    font-size: 24px;
+  }
+
+  .sb-content .panel {
+    padding: 12px 10px 16px;
+    border-radius: 16px;
+  }
+
+  .sb-content .salvy-dash-metrics,
+  .sb-content .salvy-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-content .quick-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sb-content .search-field {
+    width: 100%;
+  }
+
+  .sb-content .search-field input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sb-content .data-table {
+    min-width: 680px;
+  }
+
+  .sb-app .salvy-overlay .salvy-dialog {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+}
